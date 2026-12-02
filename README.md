@@ -1,27 +1,22 @@
-# <Theorem name>
+# Mahler's compactness theorem
 
-**Statement.** <One sentence: what the theorem says, in plain words.>
+Let `X = GL_n(ℝ)/GL_n(ℤ)` be the space of lattices in `ℝⁿ` with the quotient topology, and `Δ` the absolute value of the determinant (well defined on cosets). A subset `Y ⊆ X` is relatively compact if and only if `Δ` is bounded on `Y` and there is a neighbourhood `N` of `0` in `ℝⁿ` such that for every lattice `Λ ∈ Y` the only lattice point of `Λ` in `N` is `0`.
 
-**Source.** <Where it comes from, e.g. Wiedijk, *Formalizing 100 Theorems*, item N.>
+**Source:** Wikipedia, "Mahler's compactness theorem"; K. Mahler, Proc. Roy. Soc. London A 187 (1946) 151–187; Cassels, *An Introduction to the Geometry of Numbers*, Ch. V.
+**Status:** verified, Tier 3.
 
-This is a machine-checked proof in Lean 4 and Mathlib, from [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
+## What is checked
 
-## What is here
+`Theorems/MahlerCompactness/Proof.lean` proves `main : A.Statement`, with the gate green and no `sorry` or extra axioms.
+`A.lean` and `B.lean` are two independent Lean statements of the theorem, written without seeing each other. `Equiv.lean` proves they are equivalent. To judge whether the theorem is the right one, read `A.lean`.
 
-| File | What it is |
-|---|---|
-| [`Theorems/<Slug>/A.lean`](Theorems/<Slug>/A.lean) | The statement, formalized independently by one agent |
-| [`Theorems/<Slug>/B.lean`](Theorems/<Slug>/B.lean) | The statement, formalized independently by a second agent, blind to the first |
-| [`Theorems/<Slug>/Equiv.lean`](Theorems/<Slug>/Equiv.lean) | Proof that A and B say the same thing |
-| [`Theorems/<Slug>/Proof.lean`](Theorems/<Slug>/Proof.lean) | The proof of the theorem |
-| [`data/tasks/<Slug>.json`](data/tasks/<Slug>.json) | Metadata: attempts, Mathlib lemmas used, notes |
-| [`locked.txt`](locked.txt) | Hashes of A, B and Equiv. They may never change once locked |
+## Proof
 
-## How it was proved
+**Necessity:** `IsCompact.induction_on` with a local bound on the entries of the inverse matrix. **Sufficiency:** scale to covolume 1, then obtain a bounded `GL_n(ℤ)`-reduced basis from a selection-type subsequence argument (`SelCount`/`Generators`, adapted from minkowski-hlawka-theorem#12): `n` independent short vectors, finite index, finitely many coordinate lattices mod `M`, convergent generators; a contradiction gives a uniform bound. The compact box `{entries ≤ R, |det| ≥ δ}` in `GL_n(ℝ)` is handled via `embedProduct`. `X` is Hausdorff because `GL_n(ℤ)` is closed.
 
-<Two or three sentences on the proof strategy, and which Mathlib lemmas it uses. If parked instead: say why, here.>
+Main Mathlib lemmas: `ZLattice.covolume_eq_measure_fundamentalDomain`, `ZLattice.isAddFundamentalDomain`, `AddSubgroup.relIndex`, `ZSpan.fundamentalDomain`, `QuotientGroup.isOpenMap_coe`, `IsCompact.induction_on`, `Units.isEmbedding_embedProduct`, `continuousAt_matrix_inv`.
 
-## Checking it yourself
+## Check it yourself
 
 ```
 lake exe cache get
@@ -29,4 +24,4 @@ lake build
 python3 scripts/gate.py
 ```
 
-The gate rejects any `sorry`, any axiom beyond Lean's three standard ones, any proof that does not prove exactly statement A, and any change to a locked file. CI runs it on every push. Toolchain and Mathlib are pinned in `lean-toolchain` and `lake-manifest.json`.
+Part of [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
