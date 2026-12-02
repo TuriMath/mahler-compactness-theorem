@@ -1,0 +1,14 @@
+{
+  "slug": "MahlerCompactness",
+  "issue": "TuriMath/mahler-compactness-theorem#1",
+  "tier": 3,
+  "source": "Mahler 1946; Cassels, Geometry of Numbers, Ch. V; Wikipedia 'Mahler's compactness theorem'",
+  "statement_provenance": "blind-double",
+  "verdict": "proved",
+  "attempts": {"formalize_rounds": 1, "equiv": 1, "prove": 1},
+  "mathlib_lemmas": ["ZLattice.covolume_eq_measure_fundamentalDomain", "ZLattice.isAddFundamentalDomain", "AddSubgroup.relIndex", "ZSpan.fundamentalDomain", "QuotientGroup.isOpenMap_coe", "QuotientGroup.instT2Space", "IsCompact.induction_on", "Units.isEmbedding_embedProduct", "continuousAt_matrix_inv"],
+  "calibration": false,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "notes": "Necessity: IsCompact.induction_on with a local bound on inverse entries. Sufficiency: scale to covolume 1, then a bounded GL_n(Z)-reduced basis from a Selection-type subsequence argument (SelCount/Generators, copied from minkowski-hlawka-theorem#12): n independent short vectors, finite index, finitely many coordinate lattices mod M, convergent generators; a contradiction gives a uniform bound. Compact box {entries <= R, |det| >= delta} in GL_n(R) via embedProduct. X is T2 since GL_n(Z) is closed."
+}
