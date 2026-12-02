@@ -1,1 +1,4 @@
 # sha256  path. Statements locked after their A<->B PR merged. Lines are only ever added (scripts/gate.py, check 6).
+ab47a5a0d741020ee24494c7a49074c58c3a0a3f35e1d7b1b5237e16f157570a  Theorems/MahlerCompactness/A.lean
+02fa4db8c9eb8abfd0eb1b3986621143dcddbd494b9bf8c66d9b0694530f7dee  Theorems/MahlerCompactness/B.lean
+cfa79db2a22188f764e670db5341bed00ed3e3df6a5c0fe64a8f2a6ffbcc876f  Theorems/MahlerCompactness/Equiv.lean
